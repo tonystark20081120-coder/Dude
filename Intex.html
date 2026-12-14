@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dude AI Anime Studio</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #10101a;
+  color: white;
+  padding: 25px;
+}
+.container {
+  max-width: 700px;
+  margin: auto;
+}
+h1 { color: #bd9cff; }
+.subtitle { color: #aaa; }
+.panel {
+  background: #1d1d2c;
+  padding: 22px;
+  border-radius: 16px;
+  margin-top: 25px;
+}
+label {
+  display: block;
+  margin: 15px 0 8px;
+}
+textarea, select {
+  width: 100%;
+  padding: 14px;
+  background: #29293c;
+  color: white;
+  border: 1px solid #44445c;
+  border-radius: 9px;
+  font-size: 15px;
+}
+textarea { min-height: 130px; }
+button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 15px;
+  border: none;
+  border-radius: 9px;
+  background: #9870ff;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+}
+.note {
+  color: #aaa;
+  font-size: 13px;
+  line-height: 1.6;
+}
+#status { color: #c5aaff; margin-top: 15px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🎬 DUDE AI STUDIO</h1>
+  <p class="subtitle">Create your own cinematic anime world.</p>
+
+  <div class="panel">
+    <h2>Create Animation</h2>
+
+    <label>Describe your anime scene</label>
+    <textarea id="prompt"
+      placeholder="A lonely anime boy walking through a rainy Japanese street..."></textarea>
+
+    <label>Animation style</label>
+    <select id="style">
+      <option>Cinematic Anime</option>
+      <option>Japanese Anime</option>
+      <option>Fantasy Anime</option>
+      <option>Dark Anime</option>
+    </select>
+
+    <label>Scene duration</label>
+    <select id="duration">
+      <option value="5">5 seconds</option>
+      <option value="10">10 seconds</option>
+    </select>
+
+    <button onclick="generate()">Generate Animation</button>
+
+    <p id="status"></p>
+    <p class="note">
+      This is the initial interface. AI video generation will be connected
+      in the next development stage.
+    </p>
+  </div>
+</div>
+
+<script>
+function generate() {
+  const prompt = document.getElementById("prompt").value.trim();
+  const status = document.getElementById("status");
+
+  if (!prompt) {
+    status.textContent = "Please describe your anime scene first.";
+    return;
+  }
+
+  status.textContent =
+    "Your scene is ready for AI integration!";
+}
+</script>
+</body>
+</html>
